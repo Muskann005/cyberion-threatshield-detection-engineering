@@ -31,3 +31,26 @@ Status: Initial evidence review; mappings require final validation.
 4. Preserve false-positive considerations during rule testing.
 
 Note: Candidate selection and sample inspection do not count as completed Sigma rules or validated detections.
+
+## Official MITRE ATT&CK Mapping Validation
+
+Validation source: Official MITRE ATT&CK Enterprise technique pages.
+Validation date: 2026-11-23.
+
+| ATT&CK ID | Official technique | Official tactic | Validation result |
+|---|---|---|---|
+| T1003.006 | OS Credential Dumping: DCSync | Credential Access | Technique mapping confirmed; sample evidence does not prove successful credential dumping. |
+| T1548.002 | Abuse Elevation Control Mechanism: Bypass User Account Control | Privilege Escalation | Mapping is consistent with the UACME sample; exact bypass method needs further validation. |
+| T1056.002 | Input Capture: GUI Input Capture | Collection, Credential Access | Mapping confirmed by the fake Windows credential prompt and credential collection logic. |
+| T1021.006 | Remote Services: Windows Remote Management | Lateral Movement | Mapping is plausible; wsmprovhost.exe parentage alone is insufficient to prove malicious remote access. |
+| T1047 | Windows Management Instrumentation | Execution | Mapping is consistent with the WMIC command and related process, file and network events. |
+
+### Official references
+
+- T1003.006: https://attack.mitre.org/techniques/T1003/006/
+- T1548.002: https://attack.mitre.org/techniques/T1548/002/
+- T1056.002: https://attack.mitre.org/techniques/T1056/002/
+- T1021.006: https://attack.mitre.org/techniques/T1021/006/
+- T1047: https://attack.mitre.org/techniques/T1047/
+
+Validation note: Technique mapping, sample evidence and detection confidence are separate assessments. Do not treat a technique mapping as proof of a confirmed intrusion.
