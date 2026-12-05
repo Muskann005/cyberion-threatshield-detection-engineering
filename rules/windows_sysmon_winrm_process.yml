@@ -1,0 +1,23 @@
+title: Process Execution Through Windows Remote Management
+id: 5b8e2c41-7d93-4a16-b205-9f6c3e8a1047
+status: experimental
+description: Detects process creation where the parent process is wsmprovhost.exe, which may indicate command execution through a Windows Remote Management session.
+references:
+    - https://attack.mitre.org/techniques/T1021/006/
+author: Cyberion ThreatShield
+date: 2026/11/24
+tags:
+    - attack.lateral-movement
+    - attack.t1021.006
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection:
+        ParentImage|endswith: '\wsmprovhost.exe'
+    condition: selection
+falsepositives:
+    - Legitimate PowerShell remoting by system administrators
+    - Approved remote administration tools and scripts
+level: medium

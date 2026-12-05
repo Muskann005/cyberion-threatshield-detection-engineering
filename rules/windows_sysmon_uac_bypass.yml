@@ -1,0 +1,24 @@
+title: Potential UAC Bypass Through Akagi Process Execution
+id: 8c5e2a91-4f73-4b62-9d10-3a6f7c8e2051
+status: experimental
+description: Detects Taskmgr.exe launched directly by Akagi_64.exe, as observed in a UACME sample. This may indicate User Account Control bypass activity.
+references:
+    - https://attack.mitre.org/techniques/T1548/002/
+author: Cyberion ThreatShield
+date: 2026/11/23
+tags:
+    - attack.privilege-escalation
+    - attack.t1548.002
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection:
+        ParentImage|endswith: '\Akagi_64.exe'
+        Image|endswith: '\Taskmgr.exe'
+    condition: selection
+falsepositives:
+    - Authorized security testing using UACME
+    - Unusual but legitimate administrative testing
+level: high

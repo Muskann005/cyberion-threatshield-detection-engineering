@@ -1,0 +1,27 @@
+title: Suspicious ProcDump Access to LSASS
+id: 15b9d4e2-6c73-4a81-a520-8f3e7d9c1065
+status: experimental
+description: Detects Sysmon process access events where ProcDump utilities access the LSASS process with extensive permissions.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: Cyberion ThreatShield
+date: 2026/11/24
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    product: windows
+    category: process_access
+detection:
+    selection:
+        EventID: 10
+        TargetImage|endswith: '\lsass.exe'
+        SourceImage|endswith:
+            - '\procdump.exe'
+            - '\procdump64.exe'
+        GrantedAccess: '0x001fffff'
+    condition: selection
+falsepositives:
+    - Authorized security assessment using Microsoft Sysinternals ProcDump
+    - Approved endpoint troubleshooting or memory diagnostics
+level: critical

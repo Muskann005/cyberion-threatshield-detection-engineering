@@ -1,0 +1,23 @@
+title: WMIC Process Creates Command Shell
+id: 29a4e2c5-1b87-4f03-9c48-7d5e0a3f2161
+name: wmic_child_process
+status: experimental
+description: Detects command shell creation by WMIC, supporting correlation of remote XSL execution activity.
+author: Cyberion ThreatShield
+date: 2026/11/25
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        ParentImage|endswith: '\wmic.exe'
+        Image|endswith: '\cmd.exe'
+    condition: selection
+falsepositives:
+    - Legitimate administrative WMIC commands launching command shells
+level: high
+tags:
+    - attack.execution
+    - attack.t1047

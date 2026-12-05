@@ -1,0 +1,27 @@
+title: Windows Hidden Local Account Registry Modification
+id: 9b3e6d21-7f45-4c82-a190-5e8d2f6c3075
+status: experimental
+description: Detects Sysmon registry value modifications under the local SAM account Names path, which may indicate hidden local account creation.
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+author: Cyberion ThreatShield
+date: 2026/11/24
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: windows
+    category: registry
+detection:
+    selection:
+        EventID: 13
+        EventType: SetValue
+        TargetObject|contains|all:
+            - '\SAM\'
+            - '\Users\Names\'
+    condition: selection
+falsepositives:
+    - Legitimate local account administration
+    - Approved system or security management tools
+    - Authorized account provisioning activity
+level: high

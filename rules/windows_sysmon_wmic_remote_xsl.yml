@@ -1,0 +1,29 @@
+﻿title: WMIC Remote XSL Execution
+name: wmic_remote_xsl
+id: 4a7c9e21-6d35-4b82-a190-8f2e5c7d3046
+status: experimental
+description: Detects WMIC execution using a remote XSL format argument, which may indicate suspicious Windows Management Instrumentation execution.
+references:
+    - https://attack.mitre.org/techniques/T1047/
+author: Cyberion ThreatShield
+date: 2026/11/23
+tags:
+    - attack.execution
+    - attack.t1047
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains|all:
+            - '/format'
+            - 'http'
+            - '.xsl'
+    condition: selection
+falsepositives:
+    - Legitimate administrative WMIC commands using remote XSL formatting
+    - Approved system administration scripts
+level: high
+

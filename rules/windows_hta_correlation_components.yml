@@ -1,0 +1,93 @@
+﻿title: Remote MSHTA URL Execution
+id: 31b5f3d6-2c98-4a71-8e45-9d7f1a2b3062
+name: remote_mshta_execution
+status: experimental
+description: Detects MSHTA execution with a remote HTTP or HTTPS resource in its command line.
+author: Cyberion ThreatShield
+date: 2026/11/25
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\mshta.exe'
+    selection_http:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+    condition: selection and selection_http
+falsepositives:
+    - Legitimate applications using remote HTA resources
+level: high
+tags:
+    - attack.stealth
+    - attack.t1218.005
+---
+title: MSHTA Network Connection
+id: 32c6a4e7-3d09-4b82-9f56-ae8b2c3d4173
+name: mshta_network_connection
+status: experimental
+description: Detects network connections initiated by the MSHTA process.
+author: Cyberion ThreatShield
+date: 2026/11/25
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        EventID: 3
+        Image|endswith: '\mshta.exe'
+    condition: selection
+falsepositives:
+    - Legitimate applications using MSHTA to access network resources
+level: medium
+tags:
+    - attack.command-and-control
+---
+title: SCHTASKS Scheduled Task Creation by MSHTA
+id: 33d7b5f8-4e10-4c93-a067-bf9c3d4e5284
+name: mshta_schtasks_creation
+status: experimental
+description: Detects MSHTA launching SCHTASKS to create a scheduled task.
+author: Cyberion ThreatShield
+date: 2026/11/25
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\schtasks.exe'
+        ParentImage|endswith: '\mshta.exe'
+    selection_create:
+        CommandLine|contains: '/Create'
+    condition: selection and selection_create
+falsepositives:
+    - Approved scripts creating scheduled tasks through MSHTA
+level: high
+tags:
+    - attack.persistence
+    - attack.t1053.005
+---
+title: Windows Scheduled Task File Creation
+id: 34e8c609-5f21-4da4-b178-c0ad4e5f6395
+name: windows_scheduled_task_file_creation
+status: experimental
+description: Detects creation of files in the Windows scheduled tasks directory.
+author: Cyberion ThreatShield
+date: 2026/11/25
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        EventID: 11
+        TargetFilename|contains: '\System32\Tasks\'
+    condition: selection
+falsepositives:
+    - Legitimate software installation or scheduled task registration
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1053.005

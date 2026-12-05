@@ -1,0 +1,26 @@
+title: Windows Startup Folder Registry Modification
+id: 10c4e7a2-8b51-4d93-a260-6f1e5c9b3078
+status: experimental
+description: Detects Sysmon registry modifications to the Windows User Shell Folders startup value that may redirect the Startup folder for persistence.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Cyberion ThreatShield
+date: 2026/11/24
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    product: windows
+    category: registry
+detection:
+    selection:
+        EventID: 13
+        EventType: SetValue
+        TargetObject|contains: '\User Shell Folders\'
+        TargetObject|endswith: '\startup'
+    condition: selection
+falsepositives:
+    - Approved changes to user Startup folder configuration
+    - Legitimate profile migration
+    - Authorized endpoint management activity
+level: high

@@ -1,0 +1,23 @@
+title: WMIC Process Creates Remote XSL File
+id: 27e2c0a3-9f65-4d81-b726-5a3c8e1f2049
+name: wmic_xsl_file_creation
+status: experimental
+description: Detects an XSL file created by a WMIC process during remote XSL execution.
+author: Cyberion ThreatShield
+date: 2026/11/25
+logsource:
+    product: windows
+    category: file_event
+    service: sysmon
+detection:
+    selection:
+        EventID: 11
+        Image|endswith: '\wmic.exe'
+        TargetFilename|endswith: '.xsl'
+    condition: selection
+falsepositives:
+    - Legitimate administrative use of WMIC with XSL files
+level: high
+tags:
+    - attack.execution
+    - attack.t1047

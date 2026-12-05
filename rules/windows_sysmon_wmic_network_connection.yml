@@ -1,0 +1,24 @@
+title: WMIC Process Establishes Network Connection
+id: 28f3d1b4-0a76-4e92-b837-6c4d9e2f1050
+name: wmic_network_connection
+status: experimental
+description: Detects network connections initiated by WMIC during remote XSL execution.
+author: Cyberion ThreatShield
+date: 2026/11/25
+logsource:
+    product: windows
+    category: network_connection
+    service: sysmon
+detection:
+    selection:
+        EventID: 3
+        Image|endswith: '\wmic.exe'
+        Initiated: 'true'
+    condition: selection
+falsepositives:
+    - Legitimate WMIC network activity
+level: high
+tags:
+    - attack.execution
+    - attack.t1047
+    

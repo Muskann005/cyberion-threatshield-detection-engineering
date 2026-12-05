@@ -1,0 +1,25 @@
+title: Remote Service Control Manager Named Pipe Access
+id: 14a8c3e7-5d92-4f61-b280-9c6e3a7d1054
+status: experimental
+description: Detects network share access to the Service Control Manager named pipe through IPC$, which may indicate remote service administration or lateral movement.
+references:
+    - https://attack.mitre.org/techniques/T1021/002/
+author: Cyberion ThreatShield
+date: 2026/11/24
+tags:
+    - attack.lateral-movement
+    - attack.t1021.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 5145
+        ShareName|endswith: '\IPC$'
+        RelativeTargetName: svcctl
+    condition: selection
+falsepositives:
+    - Authorized remote service administration
+    - Legitimate endpoint management tools
+    - Approved remote system maintenance
+level: medium

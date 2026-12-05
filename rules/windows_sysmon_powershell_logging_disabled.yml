@@ -1,0 +1,30 @@
+title: PowerShell Script Block Logging Disabled
+id: 11d5e8a3-9c62-4f71-b280-7a3e6d9c4051
+status: experimental
+description: Detects Sysmon registry modifications that disable or remove the PowerShell Script Block Logging policy.
+references:
+    - https://attack.mitre.org/techniques/T1562/001/
+author: Cyberion ThreatShield
+date: 2026/11/24
+tags:
+    - attack.defense-evasion
+    - attack.t1562.001
+logsource:
+    product: windows
+    category: registry
+detection:
+    selection:
+        TargetObject|contains: '\PowerShell\ScriptBlockLogging\EnableScriptBlockLogging'
+    selection_modify:
+        EventID: 13
+        EventType: SetValue
+        Details: 'DWORD (0x00000000)'
+    selection_delete:
+        EventID: 12
+        EventType: DeleteValue
+    condition: selection and (selection_modify or selection_delete)
+falsepositives:
+    - Authorized security policy changes
+    - Endpoint management tools modifying PowerShell logging settings
+    - Approved troubleshooting or system configuration
+level: high

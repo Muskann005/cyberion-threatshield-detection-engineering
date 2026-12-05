@@ -1,0 +1,27 @@
+title: Suspicious Scheduled Task Creation Using Remote HTA
+id: 12e6f9b4-3a72-4c81-b590-8d2f7e6a1043
+status: experimental
+description: Detects scheduled task creation through schtasks.exe when the task action launches mshta.exe with a remote URL.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Cyberion ThreatShield
+date: 2026/11/24
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains|all:
+            - '/Create'
+            - '/TR'
+            - 'mshta.exe'
+            - 'http'
+    condition: selection
+falsepositives:
+    - Approved administrative scheduled tasks that launch remote HTA content
+    - Authorized software deployment or maintenance scripts
+level: high

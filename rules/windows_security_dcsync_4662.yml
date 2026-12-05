@@ -1,0 +1,27 @@
+title: Active Directory Replication Rights Access - Potential DCSync
+id: 7b4d1f82-9c36-4a51-a8e2-6f3b5d7c9012
+status: experimental
+description: Detects Windows Security Event ID 4662 involving directory replication rights that may indicate DCSync activity.
+references:
+    - https://attack.mitre.org/techniques/T1003/006/
+author: Cyberion ThreatShield
+date: 2026/11/23
+tags:
+    - attack.credential-access
+    - attack.t1003.006
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4662
+        ObjectServer: DS
+        AccessMask: '0x00000100'
+        Properties|contains:
+            - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+            - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+    condition: selection
+falsepositives:
+    - Legitimate Active Directory replication administration
+    - Approved directory synchronization services
+level: high
