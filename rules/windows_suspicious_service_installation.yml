@@ -1,0 +1,29 @@
+title: Suspicious Windows Service Image Path
+id: 13f7a2c5-4b81-4d96-a350-9e2c6f7b1048
+status: test
+description: Detects Windows service installation events where the configured service image path uses suspicious command interpreters or unexpected executable paths. Suppresses one exactly matching, approved cmd wrapper command line.
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+author: Cyberion ThreatShield
+date: 2026/11/24
+modified: 2026/12/03
+tags:
+    - attack.persistence
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 7045
+        ImagePath|contains:
+            - 'cmd.exe'
+            - 'calc.exe'
+    filter_approved_wrapper:
+        ImagePath: 'cmd.exe /c C:\Windows\System32\timeout.exe /t 1'
+    condition: selection and not filter_approved_wrapper
+falsepositives:
+    - Approved service wrappers not yet on the exact-match allowlist
+    - Authorized testing or troubleshooting services
+    - Approved administrative service installation
+level: high

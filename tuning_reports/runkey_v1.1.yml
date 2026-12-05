@@ -1,0 +1,30 @@
+title: Windows Registry Run Key Persistence
+id: 8a2d5c91-6f34-4b72-a180-3e9c5d7f2046
+status: test
+description: Detects Sysmon registry value modifications under Windows CurrentVersion Run and RunOnce keys, which may establish persistence. Suppresses writes where both the writing process and the registered value are in a trusted vendor install path.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Cyberion ThreatShield
+date: 2026/11/24
+modified: 2026/12/03
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection:
+        EventType: SetValue
+        TargetObject|contains:
+            - '\CurrentVersion\Run\'
+            - '\CurrentVersion\RunOnce\'
+    filter_trusted_vendor:
+        Image|startswith: 'C:\Program Files\LabVendor\'
+        Details|contains: 'C:\Program Files\LabVendor\'
+    condition: selection and not filter_trusted_vendor
+falsepositives:
+    - Software installers and updaters from vendors not yet on the allowlist
+    - Approved administrative startup configuration changes
+    - Endpoint management tools modifying startup entries
+level: high

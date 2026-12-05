@@ -1,0 +1,25 @@
+title: Windows Registry Run Key Persistence
+id: 8a2d5c91-6f34-4b72-a180-3e9c5d7f2046
+status: experimental
+description: Detects Sysmon registry value modifications under Windows CurrentVersion Run keys, which may establish persistence.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Cyberion ThreatShield
+date: 2026/11/24
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    product: windows
+    category: registry
+detection:
+    selection:
+        EventID: 13
+        EventType: SetValue
+        TargetObject|contains: '\CurrentVersion\Run'
+    condition: selection
+falsepositives:
+    - Legitimate software installation or updates
+    - Approved administrative startup configuration changes
+    - Endpoint management tools modifying startup entries
+level: high
