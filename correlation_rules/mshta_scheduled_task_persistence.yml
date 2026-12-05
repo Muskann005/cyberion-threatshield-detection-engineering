@@ -1,0 +1,24 @@
+﻿title: Remote MSHTA Execution and Scheduled Task Persistence Sequence
+id: 35f9d71a-6c42-4e85-b293-d7a1f6c84096
+name: mshta_scheduled_task_persistence_sequence
+status: experimental
+description: Detects an ordered sequence of remote MSHTA execution, network activity, scheduled-task creation, and scheduled-task file creation.
+author: Cyberion ThreatShield
+date: 2026/11/25
+level: critical
+tags:
+    - attack.execution
+    - attack.t1218.005
+    - attack.persistence
+    - attack.t1053.005
+correlation:
+    type: temporal_ordered
+    rules:
+        - remote_mshta_execution
+        - mshta_network_connection
+        - mshta_schtasks_creation
+        - windows_scheduled_task_file_creation
+    group-by:
+        - Computer
+    timespan: 1m
+    condition: remote_mshta_execution and mshta_network_connection and mshta_schtasks_creation and windows_scheduled_task_file_creation

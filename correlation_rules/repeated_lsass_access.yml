@@ -1,0 +1,18 @@
+title: Repeated LSASS Process Access
+id: 25c0a8d1-7e43-4b92-a615-9f2d6c8e1047
+name: repeated_lsass_access
+status: experimental
+description: Detects repeated ProcDump access to LSASS within one minute by correlating the existing LSASS process access detection.
+author: Cyberion ThreatShield
+date: 2026/11/24
+level: critical
+correlation:
+    type: event_count
+    rules:
+        - 15b9d4e2-6c73-4a81-a520-8f3e7d9c1065
+    group-by:
+        - Computer
+        - TargetImage
+    timespan: 1m
+    condition:
+        gte: 2

@@ -1,0 +1,29 @@
+﻿title: WMIC Remote XSL Execution Activity Sequence
+id: 26d1b9e2-8f54-4c73-a615-3e9b7d2f1048
+name: wmic_remote_xsl_sequence
+status: experimental
+description: Detects an ordered sequence of WMIC remote XSL execution, XSL file creation, network activity, and command shell creation linked to the WMIC process.
+author: Cyberion ThreatShield
+date: 2026/11/25
+level: critical
+tags:
+    - attack.execution
+    - attack.t1047
+correlation:
+    type: temporal_ordered
+    rules:
+        - wmic_remote_xsl
+        - wmic_xsl_file_creation
+        - wmic_network_connection
+        - wmic_child_process
+    aliases:
+        ProcessGuid:
+            wmic_remote_xsl: ProcessGuid
+            wmic_xsl_file_creation: ProcessGuid
+            wmic_network_connection: ProcessGuid
+            wmic_child_process: ParentProcessGuid
+    group-by:
+        - Computer
+        - ProcessGuid
+    timespan: 1m
+    condition: wmic_remote_xsl and wmic_xsl_file_creation and wmic_network_connection and wmic_child_process
