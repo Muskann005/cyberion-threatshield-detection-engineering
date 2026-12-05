@@ -5,9 +5,9 @@
 **Files:** tuning_reports/runkey_v1.0.yml, tuning_reports/runkey_v1.1.yml
 
 ## Method
-Telemetry was generated on a Windows host running Sysmon v15.22 with the SwiftOnSecurity configuration (lab-generated, real system activity). Two Run key writes were produced and the Sysmon Operational log was exported to evidence/lab_sysmon.evtx.
+Telemetry was generated on a Windows host running Sysmon v15.22 with the SwiftOnSecurity configuration (lab-generated, real system activity). Two Run key writes were produced and the two Event ID 13 records were exported from the Sysmon Operational log, filtered to the lab time window, to evidence/runkey_sysmon13.evtx. The full session export was not committed because it also contained unrelated activity such as process command lines and DNS queries.
 
-SHA256 of lab_sysmon.evtx: 534CA97D828D4C6D06C6B14B5E389141ED9E07865D4B58D924418F5AF23A52F6
+SHA256 of runkey_sysmon13.evtx: 6B6B1285E7D33FAEE0E3E4B324080ED7F29A2A4A5C37CCDBD08C48DAD920D195
 
 Rules were evaluated with tuning_reports/match_rule.py, a small Python script (python-evtx + PyYAML) that applies the selection, filter and condition logic of the rule to Sysmon Event ID 13 records. It supports only the Sigma features these rules use (contains, startswith, endswith, all, and/or/not).
 
@@ -24,7 +24,7 @@ The false positive is lab-simulated: a renamed copy of powershell.exe placed in 
 - Added filter_trusted_vendor: suppress only when BOTH the writing process (Image) and the registered value (Details) are under the same trusted vendor path.
 - Logsource category changed to registry_set (the standard Sigma category for Sysmon Event ID 13); the redundant EventID field was removed. Status changed from experimental to test.
 
-## Re-test result (evidence/lab_sysmon.evtx, 2 Event ID 13 records)
+## Re-test result (evidence/runkey_sysmon13.evtx, 2 Event ID 13 records)
 | Version | Matches | Detail |
 |---|---|---|
 | v1.0 | 2 | reg.exe event and labupdater.exe event |
@@ -38,3 +38,4 @@ The filter suppresses Run key writes only when the writing process and the regis
 ## Limitations
 - Only two Event ID 13 records were available, so this shows the logic works but not production-scale false-positive rates.
 - The false positive was simulated, not observed from a natural application install.
+
