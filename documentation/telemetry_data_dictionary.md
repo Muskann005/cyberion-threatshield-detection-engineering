@@ -88,6 +88,7 @@ Further investigation and testing are required before classifying activity as ma
 - Sample: phish_windows_credentials_powershell_scriptblockLog_4104.evtx
 - Provider: Microsoft-Windows-PowerShell
 - Event ID: 4104
+- Records inspected: 2
 - Channel: Microsoft-Windows-PowerShell/Operational
 - Computer: MSEDGEWIN10
 
@@ -104,3 +105,5 @@ The inspected event contains Base64-encoded, Gzip-compressed content inside Scri
 
 ### Validation note
 The fields above were observed in the selected EVTX record. Additional records should be examined before generalizing field availability or classifying the activity.
+
+
