@@ -1,0 +1,30 @@
+﻿title: PowerShell LSASS Memory Dump Attempt
+id: 6c9f3d52-8e14-4a27-b316-0d7e5f9a2048
+status: experimental
+description: Detects PowerShell script blocks referencing the LSASS process and MiniDumpWriteDump, excluding a verified benign analyst event-log search pattern.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: Cyberion ThreatShield
+date: 2026/12/02
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    product: windows
+    category: ps_script
+detection:
+    selection:
+        EventID: 4104
+        ScriptBlockText|contains|all:
+            - 'MiniDumpWriteDump'
+            - 'lsass'
+    filter_analyst_search:
+        ScriptBlockText|contains|all:
+            - 'Get-WinEvent'
+            - '-MaxEvents 300'
+    condition: selection and not filter_analyst_search
+falsepositives:
+    - Authorized security testing and forensic investigations
+    - Approved endpoint security or diagnostic tools
+    - Verified analyst event-log searches matching the documented exclusion
+level: critical
