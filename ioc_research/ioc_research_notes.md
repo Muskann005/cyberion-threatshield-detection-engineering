@@ -1,4 +1,4 @@
-﻿# IOC Research Notes — Cyberion ThreatShield
+# IOC Research Notes — Cyberion ThreatShield
 
 ## 1. Purpose
 Document indicators of compromise (IOCs) and suspicious infrastructure observed in the selected EVTX lab datasets. Record their evidence source, context, confidence, and recommended operational use.
@@ -29,7 +29,7 @@ Document indicators of compromise (IOCs) and suspicious infrastructure observed 
 - Type: IPv4 address
 - Address scope: Private network
 - Dataset: Discovery/discovery_bloodhound.evtx
-- Evidence: Six Event ID 5145 records associated with user01.
+- Evidence: Seven Event ID 5145 records associated with user01.
 - Context: Access checks involving IPC$, SAMR, LSARPC, NETLOGON, and SRVSVC.
 - Assessment: Suspicious domain-related RPC access.
 - Confidence: Medium for the observed activity; successful enumeration is not established.

@@ -1,4 +1,4 @@
-﻿# Incident Case Report 02: Active Directory RPC Named-Pipe Activity
+# Incident Case Report 02: Active Directory RPC Named-Pipe Activity
 
 ## 1. Case Information
 
@@ -59,7 +59,7 @@ This is relevant because SAMR provides interfaces used for Security Account Mana
 
 ### 5.2 Activity from user01
 
-Six Event ID 5145 records were observed for `user01` from `10.0.2.17`.
+Seven Event ID 5145 records were observed for `user01` from `10.0.2.17`.
 
 The account accessed:
 - SAMR
@@ -67,7 +67,7 @@ The account accessed:
 - NETLOGON
 - SRVSVC
 
-Five of these records occurred within approximately 141 milliseconds at `07:02:45 UTC`.
+Six of these records occurred within approximately 141 milliseconds at `07:02:45 UTC`.
 
 This concentrated sequence of related named-pipe access checks is suspicious and warrants further investigation.
 

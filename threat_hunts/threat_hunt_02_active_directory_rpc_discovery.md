@@ -1,4 +1,4 @@
-﻿# Threat Hunt 02: Active Directory RPC Named-Pipe Discovery
+# Threat Hunt 02: Active Directory RPC Named-Pipe Discovery
 
 ## 1. Hunt Overview
 
@@ -57,7 +57,7 @@ Compare the activity with expected administrative behavior and legitimate domain
 
 **Account: user01**
 - Source IP: `10.0.2.17`
-- Six Event ID 5145 records were observed.
+- Seven Event ID 5145 records were observed.
 - Named pipes accessed: `samr`, `lsarpc`, `NETLOGON`, and `srvsvc`.
 - Activity occurred between `07:01:41.206379 UTC` and `07:02:45.550112 UTC`.
 
@@ -134,6 +134,6 @@ The EVTX file was parsed locally using Python and `python-evtx`.
 Observed:
 - 1 Event ID 1102
 - 9 Event ID 5145
-- 6 named-pipe access records from `user01` at `10.0.2.17`
+- 7 named-pipe access records from `user01` at `10.0.2.17`
 
 The report is based on manual/custom Python evidence extraction, not SIEM alert validation.
