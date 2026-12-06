@@ -1,335 +1,90 @@
 ﻿# Cyberion ThreatShield
 ## Executive Summary
 
-**Project:** Cyberion Defense Labs – Detection Engineering & Threat Hunting Engagement  
-**Project Code:** CDL-DET-V2  
-**Version:** 1.0  
-**Date:** 26 November 2026  
-**Framework:** MITRE ATT&CK Enterprise
+**Engagement:** Detection Engineering & Threat Hunting (CDL-DET-V2)
+**Audience:** Security leadership and non-technical stakeholders
+**Version:** 2.0
+**Date:** 6 December 2026
 
 ---
 
-## 1. Project Overview
+## 1. The short version
 
-Cyberion ThreatShield is a detection engineering and threat hunting project designed to identify, investigate, and document suspicious activity in Windows endpoint and security telemetry.
+- We built a library of automated detection rules for Windows computers: 15 individual rules plus 3 that connect related events. We tested them against recorded attack data.
+- We investigated two suspicious activity patterns. Both resemble someone probing the network for accounts and directory information. In both, the computer's security log was erased moments before the activity began. Neither case proves that an account was taken over.
+- Our rules cover 14 of the 22 attack techniques we assessed. We found 8 gaps, mainly password guessing, script-based attacks and network discovery.
+- We tuned three rules to reduce false alarms without losing the ability to catch the attacks we tested.
+- All testing used recorded sample data and one lab computer, not a live company network. Real-world alert volumes are still unknown.
 
-The project uses the EVTX-ATTACK-SAMPLES dataset to study security events, develop Sigma detection rules, test detection logic against selected event logs, correlate related activities, and investigate suspicious behavior.
+## 2. What we set out to do
 
-The project follows a structured security operations approach involving telemetry analysis, detection engineering, threat hunting, incident investigation, incident response documentation, and detection tuning.
+The goal was to show that raw Windows security logs can be turned into useful alerts, that suspicious behavior can be investigated with evidence, and that the response can be written down so a team can repeat it.
 
-It is a research and practical detection engineering engagement, not a production SIEM or automated security application.
+## 3. What we found
 
-## 2. Problem Statement
+### 3.1 Two suspicious activity patterns
 
-Organizations generate large volumes of security events from Windows systems, endpoints, authentication services, and administrative activities.
+**Case 1: repeated sign-in probing (priority: High, provisional).**
+From one computer, a burst of sign-in requests tried seven account names that do not exist. Two more attempts failed for the accounts "Administrator" and "backdoor", and two requests succeeded for an ordinary account. About nine seconds earlier, the Windows security log had been erased. This looks like account guessing, but the evidence does not prove that a password-guessing tool was used or that any account was compromised.
 
-Suspicious activities can be difficult to identify when individual events are investigated in isolation. Attackers may use legitimate Windows utilities, credential-access techniques, remote administration mechanisms, and persistence methods to carry out malicious operations.
+**Case 2: directory information gathering (priority: Medium, provisional).**
+One user account, from one computer, rapidly accessed the Windows services that list users, groups and servers. There were seven access records, six of them within about 0.14 seconds. About six seconds before the first access, the security log had been erased. This is consistent with someone mapping the company directory. Whether the attempt succeeded, and who was behind it, is not established.
 
-The project addresses these challenges by:
+### 3.2 A pattern worth noting: erased logs
 
-- Identifying security-relevant telemetry.
-- Developing detection rules for suspicious behavior.
-- Correlating multiple related events.
-- Investigating activity using threat-hunting hypotheses.
-- Mapping observed behaviors to MITRE ATT&CK.
-- Documenting incident response procedures.
-- Identifying detection gaps and tuning opportunities.
+In both cases the security log was cleared shortly before the suspicious activity. Attackers erase logs to hide what they do, so this is an important warning sign. It also shows why logs should be copied to a separate system.
 
-## 3. Project Objectives
+### 3.3 How much of the attack surface is covered
 
-1. Examine multiple Windows telemetry sources.
-2. Create a telemetry data dictionary.
-3. Develop and test at least 15 Sigma detection rules.
-4. Develop at least three correlation-style rules.
-5. Map detection coverage to MITRE ATT&CK.
-6. Conduct at least two hypothesis-driven threat hunts.
-7. Prepare at least two incident case reports.
-8. Develop incident response playbooks.
-9. Research relevant indicators of compromise.
-10. Document detection tuning opportunities.
-11. Prepare technical documentation and a final presentation.
-
-## 4. Telemetry Sources and Dataset
-
-The project uses the EVTX-ATTACK-SAMPLES repository, which contains Windows Event Log samples representing different security behaviors.
-
-Three primary telemetry source types were examined:
-
-### 4.1 Windows Security Auditing
-
-- Provider: Microsoft-Windows-Security-Auditing
-- Channel: Security
-- Example event: Event ID 4662
-- Use: Investigating directory service access and DCSync-related activity.
-
-### 4.2 Microsoft Sysmon
-
-- Provider: Microsoft-Windows-Sysmon
-- Relevant event types include:
-  - Event ID 1 – Process creation
-  - Event ID 3 – Network connection
-  - Event ID 7 – Image loaded
-  - Event ID 10 – Process access
-  - Event ID 11 – File creation
-
-Use: Investigating process execution, network activity, process access, and file creation.
-
-### 4.3 PowerShell Operational Logging
-
-- Provider: Microsoft-Windows-PowerShell
-- Channel: Microsoft-Windows-PowerShell/Operational
-- Example event: Event ID 4104
-- Use: Investigating PowerShell script-block content, credential prompts, and potentially obfuscated commands.
-
-A telemetry data dictionary records observed fields and their detection relevance.
-
-## 5. Detection Engineering
-
-### 5.1 Sigma Detection Rules
-
-A total of 15 Sigma detection rules were developed.
-
-The rules address behaviors including:
-
-- DCSync-related directory service access.
-- User Account Control bypass.
-- Credential prompt harvesting.
-- Remote WMIC execution.
-- WinRM process execution.
-- LSASS memory access.
-- Windows security log clearing.
-- Registry Run key persistence.
-- Hidden local account creation.
-- Startup folder modification.
-- PowerShell logging impairment.
-- Suspicious scheduled-task creation.
-- Suspicious Windows service installation.
-- Remote service control access.
-- ProcDump-related LSASS access.
-
-Each rule includes detection logic, relevant event fields, ATT&CK mapping, severity, and false-positive considerations.
-
-Individual test reports document observed matches against selected EVTX samples.
-
-### 5.2 Rule Validation
-
-The project uses Python-based local testing and pySigma validation.
-
-The all-rule validation script reports:
-
-- Sigma YAML documents: 15
-- Successfully parsed rules: 15
-- Core validators used: 31
-- Reported validation issues: 0
-
-Individual rule test reports preserve the dataset-specific matching evidence.
-
-An earlier seven-rule audit is also retained as historical validation evidence. In that audit, six rules passed 32 registered validators, while the seventh passed 31 validators with the ATT&CK tag validator excluded because of a local reference-data compatibility issue.
-
-These results establish local parsing and validation, not production SIEM execution.
-
-## 6. Correlation Engineering
-
-Three correlation-style rules were developed.
-
-### Correlation 1 – Repeated LSASS Access
-
-Identifies repeated LSASS process-access activity within a defined time window.
-
-The selected dataset contains three relevant Sysmon process-access events within 60 seconds.
-
-### Correlation 2 – WMIC Remote XSL Sequence
-
-Identifies an ordered sequence involving:
-
-1. WMIC remote XSL execution.
-2. XSL file creation.
-3. WMIC network activity.
-4. Child process execution.
-
-The custom test verifies process relationships, event order, and the 60-second window.
-
-### Correlation 3 – MSHTA Scheduled-Task Persistence
-
-Identifies a sequence involving:
-
-1. Remote MSHTA execution.
-2. MSHTA network connection.
-3. SCHTASKS scheduled-task creation.
-4. Scheduled-task file creation.
-
-The observed sequence completed within 1.943 seconds.
-
-The custom Python test verifies process GUID relationships and task-file association. The Sigma correlation itself uses host-level grouping and does not independently enforce every relationship checked by the custom test.
-
-All three correlation rules passed their documented local structural and dataset-based validation.
-
-## 7. MITRE ATT&CK Coverage
-
-The coverage matrix assesses 21 ATT&CK techniques across 10 tactics.
-
-| Coverage metric | Result |
+| Measure | Result |
 |---|---:|
-| Techniques assessed | 21 |
-| Covered | 14 |
-| Partially Covered | 0 |
-| Not Covered | 7 |
-| Tactics represented | 10 |
+| Attack techniques assessed | 22 |
+| Covered by a tested detection rule | 14 |
+| Gaps (no tested rule) | 8 |
+| Attack tactics represented | 10 |
 
-A technique is marked Covered when a corresponding detection rule has been tested against a selected dataset.
+The eight gaps are: password guessing, PowerShell misuse, command-prompt misuse, hidden or disguised files, discovery of local accounts, discovery of domain accounts, discovery of other computers, and attacker traffic hidden in ordinary web traffic.
 
-The matrix also identifies detection gaps involving brute-force activity, command execution, obfuscation, account discovery, remote system discovery, and web-based command-and-control.
+### 3.4 Fewer false alarms
 
-Coverage represents the scope of this project and its selected datasets, not comprehensive organizational security coverage.
+A detection rule is only useful if analysts can trust its alerts. We tuned three rules after finding harmless activity that set them off:
 
-## 8. Threat Hunting
+| Rule | Harmless activity that triggered it | Result after tuning |
+|---|---|---|
+| Programs set to start with Windows | A trusted software installer registering itself | Trusted installer no longer alerts; an attacker-style change still does |
+| New background services | A harmless helper service | We also found the original rule would have missed some malicious services. After the fix and tuning, the helper no longer alerts and all 3 sample attacks are still caught |
+| Credential theft through PowerShell | An analyst's own log search | Analyst search no longer alerts; the sample attack is still caught |
 
-Two hypothesis-driven threat hunts were completed.
+Two of the three harmless events were created deliberately in a lab to reproduce common behavior. The third came from our own analyst activity. The trade-offs we accepted are documented for each rule.
 
-### Hunt 1 – Kerberos Account Activity
+## 4. Recommended actions
 
-Dataset: kerberos_pwd_spray_4771.evtx
+1. **Identify and review the two computers behind the suspicious activity**, and confirm whether the behavior was authorized.
+2. **Protect the audit logs.** Copy security logs to a central system and raise an alert whenever a log is erased.
+3. **Close the detection gaps**, starting with password guessing and script-based attacks.
+4. **Test the rules in a security monitoring platform (SIEM) before relying on them**, and measure the false-alarm rate over a trial period.
+5. **Use the three response playbooks** (sign-in probing, directory discovery, log erasure) so the first responders follow the same steps every time.
 
-The investigation examined Kerberos authentication events, including Event IDs 4768 and 4771, along with a Windows security log-clearing event.
+## 5. How reliable are these results
 
-The observed records included multiple account requests from the same source, failed pre-authentication events, and successful ticket requests.
+- Testing used recorded sample attack data and one lab computer, not a live network.
+- We could not identify the people or tools behind either case. Both are classified as suspicious behavior, not confirmed compromise.
+- Neither case had a second, independent source of evidence.
+- The rules have not been run in a production monitoring platform, so real-world false-alarm rates are unknown.
+- Public-internet reputation of the one external address we found has not been verified.
 
-The evidence supports suspicious account probing and authentication activity. It does not independently prove a successful password-spraying attack or account compromise.
+## 6. What was delivered
 
-### Hunt 2 – Active Directory RPC Discovery
-
-Dataset: discovery_bloodhound.evtx
-
-The investigation examined Windows Event ID 5145 records involving access to named pipes and administrative shares.
-
-The records included access involving SAMR, LSARPC, NETLOGON, and SRVSVC.
-
-The activity supports investigation of suspicious domain-related RPC access and possible Active Directory discovery. The records alone do not prove successful enumeration or the use of BloodHound.
-
-## 9. Incident Case Reports
-
-Two detailed incident case reports were prepared from the threat-hunting investigations.
-
-Each report documents:
-
-- Investigation context.
-- Raw-event timeline.
-- Suspicious behavior.
-- Root-cause assessment.
-- MITRE ATT&CK mapping.
-- Potential impact.
-- Evidence limitations.
-- Classification and closure justification.
-
-The reports distinguish suspicious behavior from confirmed compromise. Independent second-source corroboration was not available for the two cases and is documented as a limitation.
-
-## 10. Incident Response Playbooks
-
-Three incident response playbooks were developed:
-
-1. Kerberos authentication activity.
-2. Active Directory RPC activity.
-3. Windows security log clearing.
-
-Each playbook includes:
-
-- Detection trigger.
-- Investigation steps.
-- Evidence collection.
-- Containment recommendations.
-- Eradication and recovery.
-- Stakeholder communication.
-- Closure criteria.
-
-These playbooks provide documented response procedures rather than automated response execution.
-
-## 11. IOC Research
-
-IOC research notes document indicators observed during the investigations.
-
-The notes include:
-
-- 172.16.66.1
-- 10.0.2.17
-- 10.0.2.18
-- 108.179.232.58
-
-The addresses are documented with their relevant dataset context.
-
-The research distinguishes private network addresses from the observed public destination address. No confirmed malicious file hashes or domains have been established in the current research.
-
-An observed indicator is not automatically a confirmed malicious IOC.
-
-## 12. Detection Tuning
-
-Three detection tuning reports were prepared:
-
-1. Windows security log clearing.
-2. Scheduled-task creation.
-3. Suspicious service installation.
-
-The reports document potential false-positive scenarios, proposed logic changes, and trade-offs between detection coverage and noise.
-
-The proposed tuning changes are recommendations. They have not been implemented and independently tested as final tuned production rules.
-
-## 13. Tools and Technologies
-
-| Technology | Project use |
+| Deliverable | Location |
 |---|---|
-| Python | Local testing and event analysis |
-| Sigma | Detection rule definition |
-| pySigma | Sigma parsing and validation |
-| YAML | Detection rule configuration |
-| PowerShell | Windows environment and investigation |
-| EVTX-ATTACK-SAMPLES | Security event datasets |
-| MITRE ATT&CK | Adversary technique classification |
-| Sysmon | Endpoint telemetry |
-| Windows Event Logs | Security event investigation |
-| Git | Project version control |
-
-## 14. Project Limitations
-
-The project has the following limitations:
-
-- Testing uses selected training EVTX datasets rather than live enterprise telemetry.
-- Local Python tests do not establish production detection performance.
-- No production SIEM deployment has been completed.
-- Sigma backend conversion and execution are not established by the documented parser validation.
-- Correlation rules require additional backend testing and tuning.
-- False-positive rates in real environments have not been measured.
-- IOC reputation has not been independently confirmed for every indicator.
-- Proposed detection tuning changes require implementation and retesting.
-- The incident case reports have limited independent corroboration.
-
-These limitations are documented to distinguish demonstrated results from future work.
-
-## 15. Future Improvements
-
-Recommended next steps include:
-
-1. Test Sigma rules using an appropriate backend.
-2. Validate correlation behavior in a SIEM or equivalent detection platform.
-3. Test against additional benign and malicious datasets.
-4. Implement and retest proposed detection tuning.
-5. Expand ATT&CK coverage for currently uncovered techniques.
-6. Enrich IOC research using trusted threat intelligence sources.
-7. Conduct additional threat hunts and investigations.
-8. Develop a purple-team validation plan.
-
-## 16. Conclusion
-
-Cyberion ThreatShield demonstrates a structured detection engineering and threat hunting workflow using Windows security telemetry and selected EVTX datasets.
-
-The project produced 15 Sigma detection rules, three correlation-style rules, an ATT&CK coverage assessment of 21 techniques across 10 tactics, two threat hunts, two incident case reports, three incident response playbooks, IOC research notes, and three detection tuning reports.
-
-The work demonstrates practical experience in interpreting Windows telemetry, writing detection logic, validating rules locally, correlating related events, investigating suspicious behavior, and documenting incident response procedures.
-
-The project provides a foundation for further detection engineering and SIEM-based validation.
+| Detection rules (15) and correlation rules (3) | rules/, correlation_rules/ |
+| Attack coverage matrix | coverage_matrix/ |
+| Threat hunts (2) and incident case reports (2) | threat_hunts/, incident_reports/ |
+| Response playbooks (3) | playbooks/ |
+| Indicator research | ioc_research/ |
+| Rule tuning reports (3) and supporting evidence | tuning_reports/, evidence/ |
+| Test reports, methodology and data dictionary | documentation/ |
 
 ---
 
-**Project:** Cyberion ThreatShield  
-**Project Code:** CDL-DET-V2  
-**Document:** Executive Summary  
-**Version:** 1.0  
-**Status:** Project documentation draft
+**Project:** Cyberion ThreatShield | **Code:** CDL-DET-V2 | **Document:** Executive Summary | **Version:** 2.0
