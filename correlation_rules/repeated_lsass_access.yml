@@ -16,3 +16,12 @@ correlation:
     timespan: 1m
     condition:
         gte: 2
+
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+falsepositives:
+    - Administrators or support staff running ProcDump for approved debugging
+    - Security or backup tools that access LSASS repeatedly

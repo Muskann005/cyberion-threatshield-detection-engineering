@@ -22,3 +22,10 @@ correlation:
         - Computer
     timespan: 1m
     condition: remote_mshta_execution and mshta_network_connection and mshta_schtasks_creation and windows_scheduled_task_file_creation
+
+references:
+    - https://attack.mitre.org/techniques/T1218/005/
+    - https://attack.mitre.org/techniques/T1053/005/
+falsepositives:
+    - Approved administrative scheduled tasks that launch remote HTA content
+    - Authorized software deployment or maintenance scripts

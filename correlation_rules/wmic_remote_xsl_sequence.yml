@@ -27,3 +27,9 @@ correlation:
         - ProcessGuid
     timespan: 1m
     condition: wmic_remote_xsl and wmic_xsl_file_creation and wmic_network_connection and wmic_child_process
+
+references:
+    - https://attack.mitre.org/techniques/T1047/
+falsepositives:
+    - Approved administrative scripts that use WMIC with remote XSL content
+    - Authorized software deployment or maintenance activity
