@@ -8,10 +8,8 @@ date: 2026/11/25
 logsource:
     product: windows
     category: file_event
-    service: sysmon
 detection:
     selection:
-        EventID: 11
         Image|endswith: '\wmic.exe'
         TargetFilename|endswith: '.xsl'
     condition: selection

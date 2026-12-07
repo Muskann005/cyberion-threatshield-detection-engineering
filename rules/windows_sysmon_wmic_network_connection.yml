@@ -8,10 +8,8 @@ date: 2026/11/25
 logsource:
     product: windows
     category: network_connection
-    service: sysmon
 detection:
     selection:
-        EventID: 3
         Image|endswith: '\wmic.exe'
         Initiated: 'true'
     condition: selection
