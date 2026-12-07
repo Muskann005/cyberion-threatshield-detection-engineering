@@ -50,6 +50,8 @@ The analysis focused on three telemetry categories:
 
 The selected samples were treated as controlled test evidence, not as proof of real-world compromise.
 
+In addition, locally generated telemetry was produced on a personal Windows host instrumented with Sysmon (version 15.22, SwiftOnSecurity configuration). This is real log data from real system activity. It was used to capture benign events for the detection tuning passes (Section 13) and is stored in the evidence folder with SHA256 hashes recorded in the tuning reports.
+
 ## 4. Telemetry Analysis and Data Dictionary
 
 The selected EVTX files were examined to understand their event structures and available fields.
@@ -254,21 +256,21 @@ An observed indicator was not automatically classified as malicious. External re
 
 ## 13. Detection Tuning
 
-Three detection tuning reports were prepared for:
+Three detection tuning passes were completed and re-tested. Each has an observed benign event, a documented Sigma logic change and an accepted trade-off:
 
-1. Security log clearing.
-2. Scheduled-task activity.
-3. Service installation.
+1. Registry Run key persistence (T1547.001), documented in tuning_reports/tuning_pass1_runkey.md.
+2. PowerShell LSASS memory dump (Rule 06, T1003.001), documented in tuning_reports/tuning_report_06_lsass_memory_dump.md.
+3. Suspicious service installation (T1543.003), documented in tuning_reports/tuning_pass3_service.md.
 
-The reports examine possible false-positive scenarios, contextual information that may help distinguish authorized activity, and the trade-offs between detection coverage and alert noise.
+Each report records the observed event, the rule versions before and after tuning, re-test results against both the benign evidence and an attack sample, and the trade-off accepted.
 
-The reports distinguish observed dataset matches from hypothetical false-positive scenarios.
+The Run key and service passes use benign events generated in a personal lab, and the Rule 06 pass uses a benign event from our own analyst activity. Each report states the origin of its evidence.
 
-A separate Python validation harness tested six synthetic contextual-classification scenarios, with two scenarios for each of the three detection areas. All six scenarios passed.
+Earlier draft tuning reports based on synthetic scenarios were superseded by the passes above and are not part of the final deliverables.
 
-These tests validate only the helper classification logic using predefined inputs. They do not demonstrate observed false positives, verify real maintenance or deployment approvals, modify the original Sigma rules, or measure a reduction in false-positive rates.
+The tuning evidence is small (two to three events per pass), so it shows that the logic works but does not measure production false-positive rates.
 
-The original Sigma detection rules remain unchanged. Operational tuning and validation against additional real-world telemetry remain future work.
+The tuned versions of the three rules are the versions in the rules folder. For the Run key and service rules the original versions are preserved in tuning_reports; for Rule 06 the original logic is described in its report. Operational tuning and validation against additional real-world telemetry remain future work.
 ## 14. Tools and Technologies
 
 The project used:
@@ -316,7 +318,7 @@ The following limitations apply:
 - Detection performance in a real production environment was not measured.
 - Some attack behaviors could not be conclusively established from the available event records.
 - External IOC reputation checks were not completed for every indicator.
-- Proposed tuning changes require further testing.
+- Tuning evidence is limited to a small number of lab-generated or locally observed benign events and does not measure production false-positive rates.
 - Custom correlation tests do not replace validation in a production correlation engine.
 
 ## 17. Future Improvements
@@ -328,7 +330,7 @@ Potential future improvements include:
 - Validating correlation rules in a supported SIEM environment.
 - Expanding threat hunting to additional ATT&CK techniques.
 - Performing external IOC reputation research.
-- Implementing and testing proposed detection tuning.
+- Applying the tuning approach to the remaining rules and validating allowlists against larger benign datasets.
 - Conducting controlled purple-team exercises.
 - Measuring detection accuracy and false-positive rates using broader datasets.
 
