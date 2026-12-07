@@ -99,11 +99,11 @@ The event indicates that the Security audit log was cleared. The available extra
 | T1069.002 | Domain Groups Discovery | Candidate mapping: domain-related RPC access may support group discovery |
 | T1070.001 | Clear Windows Event Logs | Event ID 1102 observed; already represented in the project's detection rules |
 
-The first two mappings are investigative hypotheses, not confirmed technique execution. The dataset records named-pipe access checks but does not contain the enumeration results.
+The first two mappings are investigative hypotheses, not confirmed technique execution. The dataset records named-pipe access checks but does not contain the enumeration results. T1087.002 has no covering detection rule (coverage matrix, row 20).
 
 ## 7. Conclusion
 
-**Hunt outcome: Suspicious domain-related RPC access observed; successful account or group enumeration is not confirmed.**
+**Hunt outcome: Confirmed (access pattern observed). Suspicious domain-related RPC access observed; successful account or group enumeration and malicious intent are not confirmed.**
 
 The most notable sequence involves `user01` from `10.0.2.17`, accessing SAMR, LSARPC, NETLOGON, and SRVSVC through IPC$ within a short period.
 

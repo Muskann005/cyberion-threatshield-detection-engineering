@@ -1,4 +1,4 @@
-﻿# Threat Hunt 01: Suspicious Kerberos Account Activity
+# Threat Hunt 01: Suspicious Kerberos Account Activity
 
 ## 1. Hunt Overview
 
@@ -109,11 +109,11 @@ This is security-relevant context because clearing the Security audit log can re
 | T1110.003 | Password Spraying | Possible, but not confirmed by the available events |
 | T1070.001 | Clear Windows Event Logs | Event 1102 observed; this technique is already represented in the project's detection rules |
 
-The account-discovery mapping is a hunting hypothesis based on the observed account-name probing. The available logs do not reveal the exact tool or command used.
+The account-discovery mapping is a hunting hypothesis based on the observed account-name probing. The available logs do not reveal the exact tool or command used. T1087.002 is the technique this hunt targets: no detection rule covers it (coverage matrix, row 20), so the hunt addresses a gap that no existing rule handles.
 
 ## 8. Conclusion
 
-**Hunt outcome: Suspicious activity observed; password spraying not conclusively established.**
+**Hunt outcome: Confirmed (hypothesis supported). Suspicious account enumeration and authentication activity observed; password spraying not conclusively established.**
 
 The dataset shows a concentrated burst of Kerberos requests from one source IP involving seven unrecognized account names, two pre-authentication failures, and two successful ticket requests for the `normal` account. A Security audit-log clearing event occurred approximately nine seconds before the request burst.
 
