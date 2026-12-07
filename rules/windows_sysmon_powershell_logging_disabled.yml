@@ -11,7 +11,7 @@ tags:
     - attack.t1562.001
 logsource:
     product: windows
-    category: registry
+    category: registry_set
 detection:
     selection:
         TargetObject|contains: '\PowerShell\ScriptBlockLogging\EnableScriptBlockLogging'

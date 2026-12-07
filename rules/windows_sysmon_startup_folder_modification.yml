@@ -11,7 +11,7 @@ tags:
     - attack.t1547.001
 logsource:
     product: windows
-    category: registry
+    category: registry_set
 detection:
     selection:
         EventID: 13
