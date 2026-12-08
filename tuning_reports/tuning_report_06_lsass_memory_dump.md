@@ -1,4 +1,4 @@
-﻿# PRD 4.8 – Tuning Pass 1: Rule 06
+﻿# PRD 4.8 – Tuning Pass 2: Rule 06
 
 ## Rule
 - File: windows_powershell_lsass_memory_dump.yml
@@ -64,4 +64,5 @@ The benign event described in section 1 was exported from the live PowerShell Op
 - Export method: wevtutil epl with an EventRecordID=1364 query filter
 
 The record contains the full ScriptBlockText of the analyst's Get-WinEvent search, plus the local username and hostname.
+
 
