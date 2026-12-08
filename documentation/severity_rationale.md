@@ -1,4 +1,4 @@
-﻿# Severity Rationale
+# Severity Rationale
 
 **Project:** Cyberion ThreatShield (CDL-DET-V2)
 **Purpose:** Documents why each Sigma rule carries its `level` value, as required by the PRD (Sections 4.2 and 8).
@@ -23,11 +23,11 @@ Each level reflects three factors: the potential impact if the activity is malic
 | windows_sysmon_wmic_remote_xsl.yml | T1047 | high | WMIC loading a remote XSL stylesheet executes attacker-controlled script. Normal administration rarely uses this form. |
 | windows_sysmon_winrm_process.yml | T1021.006 | medium | WinRM is a common legitimate administration channel, so the process alone is weak evidence. It matters for lateral movement and needs surrounding context. |
 | windows_powershell_lsass_memory_dump.yml | T1003.001 | critical | A script combining MiniDumpWriteDump with LSASS targets the process that holds credentials. Legitimate use is very rare. |
-| windows_security_log_cleared_1102.yml | T1070.001 | high | Clearing the Security log removes evidence. It appeared before suspicious activity in both investigated cases. Authorized maintenance exists, so not critical. |
+| windows_security_log_cleared_1102.yml | T1685.005 | high | Clearing the Security log removes evidence. It appeared before suspicious activity in both investigated cases. Authorized maintenance exists, so not critical. |
 | windows_sysmon_registry_run_key_persistence.yml | T1547.001 | high | Run keys give persistence across reboots. Installers legitimately write them, which tuning addressed with a narrow vendor allowlist; if production volume is high, this is a candidate to lower to medium. |
 | windows_sysmon_hidden_local_account.yml | T1136.001 | high | Writes under the SAM Names path can hide an account from normal listings, a stealth persistence method with few legitimate causes. |
 | windows_sysmon_startup_folder_modification.yml | T1547.001 | high | Files placed in the startup folder execute at logon. Software installers occasionally do this. |
-| windows_sysmon_powershell_logging_disabled.yml | T1562.001 | high | Disabling PowerShell logging blinds defenders to later activity. It is defense impairment with limited legitimate use. |
+| windows_sysmon_powershell_logging_disabled.yml | T1685 | high | Disabling PowerShell logging blinds defenders to later activity. It is defense impairment with limited legitimate use. |
 | windows_sysmon_suspicious_scheduled_task.yml | T1053.005 | high | A scheduled task launching a remote HTA gives persistence and remote code execution. The pattern is narrow and rarely legitimate. |
 | windows_suspicious_service_installation.yml | T1543.003 | high | New services run as SYSTEM and survive reboots. Service paths using cmd.exe or calc.exe are unusual, though installers and wrappers can produce cmd-based paths (see tuning pass). |
 | windows_security_remote_svcctl_access.yml | T1021.002 | medium | Remote service-control access is used for lateral movement but is also routine in administration and software deployment. |

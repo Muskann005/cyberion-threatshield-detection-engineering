@@ -107,7 +107,7 @@ This is security-relevant context because clearing the Security audit log can re
 |---|---|---|
 | T1087.002 | Domain Account Discovery | Candidate mapping: multiple domain account names were submitted to the Kerberos service |
 | T1110.003 | Password Spraying | Possible, but not confirmed by the available events |
-| T1070.001 | Clear Windows Event Logs | Event 1102 observed; this technique is already represented in the project's detection rules |
+| T1685.005 | Clear Windows Event Logs (formerly T1070.001) | Event 1102 observed; this technique is already represented in the project's detection rules |
 
 The account-discovery mapping is a hunting hypothesis based on the observed account-name probing. The available logs do not reveal the exact tool or command used. T1087.002 is the technique this hunt targets: no detection rule covers it (coverage matrix, row 20), so the hunt addresses a gap that no existing rule handles.
 

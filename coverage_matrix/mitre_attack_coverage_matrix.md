@@ -42,10 +42,10 @@ It identifies:
 | 6 | Execution | T1047 | Windows Management Instrumentation | windows_sysmon_wmic_remote_xsl.yml | Covered |
 | 7 | Execution | T1059.001 | Command and Scripting Interpreter: PowerShell | No tested rule for this technique | Not Covered |
 | 8 | Execution | T1059.003 | Command and Scripting Interpreter: Windows Command Shell | No tested rule for this technique | Not Covered |
-| 9 | Defense Evasion | T1070.001 | Indicator Removal: Clear Windows Event Logs | windows_security_log_cleared_1102.yml | Covered |
-| 10 | Defense Evasion | T1562.001 | Impair Defenses: Disable or Modify Tools | windows_sysmon_powershell_logging_disabled.yml | Covered |
+| 9 | Defense Impairment | T1685.005 | Disable or Modify Tools: Clear Windows Event Logs (formerly T1070.001) | windows_security_log_cleared_1102.yml | Covered |
+| 10 | Defense Impairment | T1685 | Disable or Modify Tools (formerly T1562.001) | windows_sysmon_powershell_logging_disabled.yml | Covered |
 | 11 | Stealth | T1218.005 | System Binary Proxy Execution: Mshta | Remote MSHTA URL execution component rule; correlation03 test | Covered |
-| 12 | Defense Evasion | T1027 | Obfuscated Files or Information | No tested rule | Not Covered |
+| 12 | Stealth | T1027 | Obfuscated Files or Information | No tested rule | Not Covered |
 | 13 | Persistence | T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | windows_sysmon_registry_run_key_persistence.yml; windows_sysmon_startup_folder_modification.yml | Covered |
 | 14 | Persistence | T1136.001 | Create Account: Local Account | windows_sysmon_hidden_local_account.yml | Covered |
 | 15 | Persistence | T1053.005 | Scheduled Task/Job: Scheduled Task | windows_sysmon_suspicious_scheduled_task.yml; MSHTA correlation components | Covered |
@@ -75,7 +75,7 @@ The matrix includes techniques from the following 10 ATT&CK tactics:
 2. Credential Access
 3. Privilege Escalation
 4. Execution
-5. Defense Evasion
+5. Defense Impairment
 6. Stealth
 7. Persistence
 8. Lateral Movement
@@ -137,3 +137,15 @@ This matrix will be updated as additional detection rules are developed, tested,
 **Version:** 1.2  
 
 **Status:** Initial coverage assessment
+
+
+## ATT&CK version note
+
+Technique IDs and tactic names follow MITRE ATT&CK Enterprise v19 (April 2026), which MITRE's release notes describe as splitting Defense Evasion into the Stealth and Defense Impairment tactics and merging several techniques. Two techniques used in this project were affected:
+
+| Earlier ID | ATT&CK v19 ID | Technique |
+|---|---|---|
+| T1070.001 | T1685.005 | Disable or Modify Tools: Clear Windows Event Logs |
+| T1562.001 | T1685 | Disable or Modify Tools |
+
+Reports and test reports written before the remapping may still use the earlier IDs. The EVTX-ATTACK-SAMPLES folder names (for example "Defense Evasion") also keep the older category names.

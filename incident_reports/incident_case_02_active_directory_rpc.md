@@ -101,7 +101,7 @@ The evidence is consistent with discovery activity, but it is insufficient to id
 |---|---|---|
 | T1087.002 | Domain Account Discovery | Candidate mapping based on SAMR access; successful enumeration is unconfirmed |
 | T1069.002 | Domain Groups Discovery | Candidate mapping; group enumeration results are not present in the sample |
-| T1070.001 | Clear Windows Event Logs | Event ID 1102 observed |
+| T1685.005 | Clear Windows Event Logs (formerly T1070.001) | Event ID 1102 observed |
 
 These mappings describe possible behaviors for investigation. They should not be treated as proof that all listed techniques were successfully executed.
 

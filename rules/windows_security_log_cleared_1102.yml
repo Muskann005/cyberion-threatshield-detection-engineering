@@ -3,12 +3,12 @@ id: 7e2a9c41-5b83-4d16-a207-9f6c3e8b1052
 status: experimental
 description: Detects the clearing of the Windows Security audit log through Windows Event ID 1102.
 references:
-    - https://attack.mitre.org/techniques/T1070/001/
+    - https://attack.mitre.org/techniques/T1685/005/
 author: Cyberion ThreatShield
 date: 2026/11/24
 tags:
-    - attack.defense-evasion
-    - attack.t1070.001
+    - attack.defense-impairment
+    - attack.t1685.005
 logsource:
     product: windows
     service: security

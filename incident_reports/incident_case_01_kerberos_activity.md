@@ -1,4 +1,4 @@
-﻿# Incident Case Report 01: Suspicious Kerberos Account Activity
+# Incident Case Report 01: Suspicious Kerberos Account Activity
 
 ## 1. Case Information
 
@@ -78,7 +78,7 @@ The audit-log clearing event may indicate an attempt to reduce available evidenc
 |---|---|---|
 | T1087.002 | Domain Account Discovery | Multiple different account names submitted to the Kerberos service; candidate mapping |
 | T1110.003 | Password Spraying | Possible authentication pattern, but same-password use is not demonstrated |
-| T1070.001 | Clear Windows Event Logs | Event ID 1102 |
+| T1685.005 | Clear Windows Event Logs (formerly T1070.001) | Event ID 1102 |
 
 These are evidence-based candidate mappings. The available records do not prove every technique was successfully executed.
 

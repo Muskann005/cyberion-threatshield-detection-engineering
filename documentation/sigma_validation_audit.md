@@ -214,3 +214,8 @@ The rules have also been tested against their selected training datasets, with i
 
 \*\*Evidence location:\*\* `documentation/sigma\_validation\_audit.md`
 
+
+
+## Update (8 December 2026): ATT&CK v19 retagging
+
+The tag warnings recorded above were caused by ATT&CK v19 (April 2026), which retired the Defense Evasion tactic and revoked T1070.001 and T1562.001 in favor of T1685.005 and T1685. The two affected rules (windows_security_log_cleared_1102.yml and windows_sysmon_powershell_logging_disabled.yml) were retagged with attack.defense-impairment and the v19 technique IDs, and the pySigma validators then reported no issues across all 25 loaded rules. The mapping is listed in the coverage matrix.
