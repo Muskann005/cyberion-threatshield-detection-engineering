@@ -1,4 +1,4 @@
-﻿# Cyberion ThreatShield: Detection Engineering and Threat Hunting
+# Cyberion ThreatShield: Detection Engineering and Threat Hunting
 
 **Engagement code:** CDL-DET-V2 (Cyberion Defense Labs)
 **Scope:** Sigma detection rules, ATT&CK coverage, threat hunts, incident case reports, response playbooks, IOC research and rule tuning, built on public Windows event-log samples and a small amount of lab telemetry. No application or live SIEM was built.
@@ -7,7 +7,7 @@
 
 | PRD deliverable | Location |
 |---|---|
-| Detection rule library (15 rules plus 4 correlation component rule files) | `rules/` |
+| Detection rule library (22 Sigma rule definitions across 19 YAML files) | `rules/` |
 | Correlation rules (3) | `correlation_rules/` |
 | ATT&CK coverage matrix | `coverage_matrix/mitre_attack_coverage_matrix.md` |
 | Threat hunt reports (2) | `threat_hunts/` |
@@ -25,7 +25,7 @@
 
 ## Results at a glance
 
-- 15 standalone Sigma rules and 3 correlation rules, each tested against EVTX samples.
+- 22 Sigma rule definitions across 19 YAML files, plus 3 correlation rules. The Sigma rule library passed pySigma validation with zero reported issues. Dataset-based testing evidence is documented separately.
 - 22 ATT&CK techniques assessed: 14 covered by a tested rule, 8 gaps.
 - 2 hypothesis-driven hunts and 2 incident case reports (both closed as true positive for suspicious behavior, with compromise not established).
 - 3 playbooks, IOC notes and a plain-language executive summary.
